@@ -180,7 +180,7 @@ with tabs[4]:
             p = core.path_to(prev, dest)
             st.info(f"Fastest route from {names[root]} to {names[dest]}: **{dist[dest]} min** "
                     f"({T.ROAD_LABEL}) via {' → '.join(names[x] for x in p)}")
-            st.altair_chart(map_chart(p, list(zip(p, p[1:]))), width="stretch")
+            st.altair_chart(map_chart(p, list(zip(p, p[1:])))) #had to change because of streanlit altair chart error
         else:
             tree, total, net = glue.network(data)
             if "MST" in mode:
@@ -268,7 +268,7 @@ with tabs[6]:
             for x, y in zip(h_order, h_order[1:] + h_order[:1]):
                 legs += list(zip(core.path_to(core.dijkstra(roads, x)[1], y), core.path_to(core.dijkstra(roads, x)[1], y)[1:]))
             st.write("Heuristic route: " + " → ".join(names[x] for x in h_order + h_order[:1]))
-            st.altair_chart(map_chart(h_order, legs), width="stretch")
+            st.altair_chart(map_chart(h_order, legs), use_container_width=True) #had to change because of streamlit altair chart error
     except NotImplementedError as e:
         todo(e)
 
