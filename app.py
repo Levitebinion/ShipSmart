@@ -289,7 +289,7 @@ with tabs[7]:
                 alt.Chart(df).mark_line(point=True, color="#f08c00").encode(
                     # your chart encoding
                 ),
-                use_container_width=True. ##fixed the error by adding a period before use_container_width
+                use_container_width=True ##fixed the error by adding a period before use_container_width
 )
     except NotImplementedError as e:
         todo(e)
