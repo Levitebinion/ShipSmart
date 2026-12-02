@@ -271,7 +271,6 @@ with tabs[6]:
             st.altair_chart(map_chart(h_order, legs), use_container_width=True) #had to change because of streamlit altair chart error
     except NotImplementedError as e:
         todo(e)
-
 # ---------------------------------------------------------------- Speed report
 with tabs[7]:
     try:
@@ -286,8 +285,11 @@ with tabs[7]:
             rows = glue.doubling_test(kind, sizes)
             df = pd.DataFrame(rows)
             st.dataframe(df, width="stretch", hide_index=True)
-            st.altair_chart(alt.Chart(df).mark_line(point=True, color="#f08c00").encode(
-                x=alt.X("n:Q", title="input size n"), y=alt.Y("seconds:Q", title="seconds")).properties(height=300),
-                width="stretch")
+            st.altair_chart(
+                alt.Chart(df).mark_line(point=True, color="#f08c00").encode(
+                    # your chart encoding
+                ),
+                use_container_width=True. ##fixed the error by adding a period before use_container_width
+)
     except NotImplementedError as e:
         todo(e)
